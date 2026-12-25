@@ -1,0 +1,76 @@
+{
+  "slug": "spotify",
+  "name": "Spotify",
+  "website": "https://developer.spotify.com/documentation/web-api",
+  "tagline": "Instant for personal projects. Serving the public needs a registered business, and no timeline is published.",
+  "updated": "2026-12-24",
+  "status": "docs-only",
+  "tested": [
+    "Read Spotify's apps, redirect URI, code-flow, scopes, access-tiers, developer terms and policy pages (24 Dec 2026)",
+    "Not registered by hand. The Business application page returned no readable content."
+  ],
+  "paths": [
+    {
+      "id": "personal", "name": "Personal tier (you plus up to 5 users)", "difficulty": 1, "label": "Very easy",
+      "handsOn": "About 15 minutes", "handsOnTag": "inferred", "wait": "None described", "waitTag": "docs",
+      "summary": "Create an app in the Developer Dashboard. New apps start on the Personal tier, which is for personal, non-commercial projects. The app owner needs Spotify Premium.",
+      "blockers": ["Premium account required for the app owner", "Only the owner plus up to five added users", "Non-commercial use only"]
+    },
+    {
+      "id": "business", "name": "Business tier (public product)", "difficulty": 5, "label": "Hard to impossible for individuals",
+      "handsOn": "Unknown: company details and an integration description are required", "handsOnTag": "unknown",
+      "wait": "Not published. Spotify 'makes no guarantees' on processing times", "waitTag": "docs",
+      "summary": "Needs a registered business, business verification and approval of your integration. We found no route for an individual developer.",
+      "blockers": ["A registered business is required", "Spotify decides eligibility and gives no approval guarantee", "No published timeline", "Approval can be revoked or downgraded later"]
+    }
+  ],
+  "agent": ["Explain the two tiers before you build anything", "Write the authorization-code or PKCE flow", "Draft the integration description for a Business application"],
+  "you": ["Sign in to the Developer Dashboard and accept the terms", "Supply company details and business verification", "Decide whether your product is really non-commercial"],
+  "steps": [
+    {"title": "Decide which tier you need first", "who": "you", "detail": "If the app is only for you and a handful of friends, the Personal tier is enough. If you plan to ship it to the public, you need Business access, so check eligibility before building.", "claims": ["s1", "s2", "s5", "s6"]},
+    {"title": "Create the app in the Developer Dashboard", "who": "you", "detail": "Click Create app, enter a name and description (users see both when they authorize), add at least one redirect URI and accept the Terms and Design Guidelines.", "confusion": "localhost is not allowed as a redirect host. Use https, or the explicit loopback IP with a port, such as http://127.0.0.1:8000/callback.", "claims": ["s7", "s8", "s9"]},
+    {"title": "Add your users", "who": "you", "detail": "In User Management, add up to five other Spotify users who may use the app.", "claims": ["s3", "s4"]},
+    {"title": "Implement the flow", "who": "agent", "detail": "Use Authorization Code if your server can keep the client secret private, or PKCE for browser, mobile and desktop apps. Check the state value when the user returns.", "claims": ["s10", "s11"]},
+    {"title": "Handle tokens and limits", "who": "agent", "detail": "Access tokens last one hour and a refresh token is returned. Personal apps share one quota pool across all your apps. On a quota error, stop calling the endpoint.", "claims": ["s12", "s13"]},
+    {"title": "To go public: apply for Business access", "who": "wait", "detail": "Select the app in the Dashboard, give company details for verification and describe the integration and permissions. The app stays on its current tier while under review.", "claims": ["s14", "s15", "s16"]}
+  ],
+  "if_blocked": [
+    {"problem": "Redirect URI rejected or mismatched", "fix": "Matching is character for character, including trailing slashes. Register the exact URI you send.", "claims": ["s8"]},
+    {"problem": "Quota errors on a Personal app", "fix": "The quota is shared by all your apps. Reduce calls, or consider Business access if you qualify.", "claims": ["s12"]},
+    {"problem": "No data returned for email or profile fields", "fix": "Personal apps never receive data from the user-read-email and user-read-private scopes.", "claims": ["s17"]},
+    {"problem": "You are an individual and want to launch publicly", "fix": "The documents we read only describe a route for registered businesses. Contact Spotify or form a business entity.", "claims": ["s18"]}
+  ],
+  "nuances": [
+    {"text": "Spotify's developer policy says commercial uses are not permitted for most apps. Read it before you design a paid product.", "claims": ["s19"]},
+    {"text": "A newer Developer Policy is shown as taking effect on 7 January 2027. Re-check the policy near launch.", "claims": []},
+    {"text": "Approved extended access can be revoked, suspended or downgraded.", "claims": ["s20"]}
+  ],
+  "claims": [
+    {"id": "s1", "text": "New apps start on the Personal tier.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "New apps start on the Personal tier."},
+    {"id": "s2", "text": "The Personal tier is for personal, non-commercial projects.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "Add Spotify to a personal, non-commercial project."},
+    {"id": "s3", "text": "Personal apps allow the owner plus up to five other users.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "The app owner and up to five other Spotify users you add in User Management."},
+    {"id": "s4", "text": "The app owner needs Spotify Premium.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "The app owner needs Spotify Premium."},
+    {"id": "s5", "text": "Business tier is for products offered to users.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "Add Spotify features to a product you offer to your users."},
+    {"id": "s6", "text": "Business tier needs a registered business, verification and approval.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "A registered business, business verification, and approval for your integration."},
+    {"id": "s7", "text": "Apps are created in the Dashboard, with a limit of 25 per developer account.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/apps", "quote": "You can create up to 25 apps per developer account."},
+    {"id": "s8", "text": "Redirect URIs must match character for character, including trailing slashes.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri", "quote": "must match character-for-character, including trailing slashes."},
+    {"id": "s9", "text": "localhost is not allowed as a redirect URI host.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri", "quote": "localhost is not allowed."},
+    {"id": "s10", "text": "Use Authorization Code when a server can keep the secret private.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow", "quote": "Use it for apps with a server that can keep the Client Secret private."},
+    {"id": "s11", "text": "Apps that cannot hide a secret should use PKCE.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow", "quote": "where the Client Secret can't be stored safely, use Authorization Code with PKCE instead."},
+    {"id": "s12", "text": "Personal apps share a quota across all apps on one developer account.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/rate-limits-personal", "quote": "Personal apps are subject to a quota system that limits the total number of requests made across all apps belonging to a single developer account."},
+    {"id": "s13", "text": "The access token expires after one hour.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow", "quote": "The access token expires after 1 hour."},
+    {"id": "s14", "text": "Moving to Business means giving company details and describing the integration.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "provide your company details for verification, and describe your integration and the permissions it needs."},
+    {"id": "s15", "text": "The app stays on its current tier while review is in progress.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers", "quote": "Your app stays on its current tier while the application is under review."},
+    {"id": "s16", "text": "Spotify gives no guarantee on processing times.", "tag": "docs", "src": "https://developer.spotify.com/policy", "quote": "Spotify makes no guarantees or promises on processing times"},
+    {"id": "s17", "text": "Personal apps never receive data from the email and private scopes.", "tag": "docs", "src": "https://developer.spotify.com/documentation/web-api/concepts/scopes", "quote": "Personal apps never receive this data"},
+    {"id": "s18", "text": "The extended-access route is described for business entities.", "tag": "docs", "src": "https://developer.spotify.com/policy", "quote": "If you are a business entity and your SDA reaches a quota limit, you may be eligible to apply for extended access"},
+    {"id": "s19", "text": "Commercial uses are generally not permitted.", "tag": "docs", "src": "https://developer.spotify.com/policy", "quote": "Except for the limited commercial uses for Non-Streaming SDAs (set out below) commercial uses are not permitted for SDAs."},
+    {"id": "s20", "text": "Spotify may revoke or downgrade approved extended access at any time.", "tag": "docs", "src": "https://developer.spotify.com/policy", "quote": "Spotify may revoke, suspend, or downgrade any previously approved extended access at any time"}
+  ],
+  "unknown": [
+    "How long Business approval takes: no page gives a timeline.",
+    "Whether an individual (not a business) can ever get public access: no page describes it.",
+    "What the Business application form contains beyond company details and an integration description: the application page returned no readable content.",
+    "Exact hands-on time for the Personal path: our 15 minute figure is an estimate until we register one."
+  ]
+}

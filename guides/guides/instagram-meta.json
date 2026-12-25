@@ -1,0 +1,81 @@
+{
+  "slug": "instagram-meta",
+  "name": "Instagram (Meta)",
+  "website": "https://developers.facebook.com/docs/instagram-platform",
+  "tagline": "Easy for your own accounts. To serve other people's accounts you need App Review and Business Verification, and Meta states no timeline.",
+  "updated": "2026-12-24",
+  "status": "docs-only",
+  "tested": [
+    "Read Meta's Instagram Platform overview, Instagram Login, App Review, Business Verification, app roles and app modes pages (24 Dec 2026)",
+    "Not registered by hand"
+  ],
+  "paths": [
+    {
+      "id": "own", "name": "Your own accounts and people with roles (Development mode)", "difficulty": 2, "label": "Easy",
+      "handsOn": "About 30 to 60 minutes", "handsOnTag": "inferred", "wait": "None described", "waitTag": "docs",
+      "summary": "New apps start in Development mode. People with a role on the app can grant any permission. If the app serves only your own professional accounts, Standard Access is enough and App Review is not required.",
+      "blockers": ["Users must have an Instagram professional (business or creator) account", "Only people with a role on the app can use it"]
+    },
+    {
+      "id": "public", "name": "Other people's accounts (Live mode, Advanced Access)", "difficulty": 5, "label": "Hard",
+      "handsOn": "Days: test instructions, data handling answers, business documents", "handsOnTag": "inferred",
+      "wait": "Not stated by Meta", "waitTag": "unknown",
+      "summary": "An app used by anyone without a role must first go through App Review. Advanced Access also needs Business Verification through a Business Manager admin.",
+      "blockers": ["App Review of every permission you request", "Business Verification by a Business Admin", "Reviewers must be able to test your app or the whole submission is rejected", "Limits on submissions in progress and per 30 days"]
+    }
+  ],
+  "agent": ["Work out the smallest permission set", "Write test instructions and a reviewer walkthrough", "Draft the permission-use explanations and data-handling answers", "Write the token exchange and 60-day refresh logic"],
+  "you": ["Create the developer account and the Meta app", "Connect a Business Manager and complete Business Verification", "Provide test access for reviewers", "Submit the app for review"],
+  "steps": [
+    {"title": "Decide whose accounts you will serve", "who": "you", "detail": "Only your own professional accounts: Standard Access is enough. Other people's accounts: plan for Advanced Access, App Review and Business Verification from day one.", "claims": ["m1", "m2", "m3"]},
+    {"title": "Create the app and add roles", "who": "you", "detail": "New apps start in Development mode. Add teammates and testers with roles. Testers must be your employees or people you have an agreement with, and an unlinked app can have up to 50.", "claims": ["m4", "m5", "m6", "m7"]},
+    {"title": "Choose the login type", "who": "you", "detail": "Instagram Login uses Instagram credentials and needs no linked Facebook Page. Facebook Login for Business needs the Instagram account linked to a Page. Meta recommends the unified option for new integrations.", "confusion": "Two products with similar names, different hosts (graph.instagram.com vs graph.facebook.com) and different requirements.", "claims": ["m8", "m9", "m10"]},
+    {"title": "Build and test with role users", "who": "agent", "detail": "Exchange the code within one hour, swap the one-hour token for a 60-day long-lived token, and refresh it before it expires.", "claims": ["m11", "m12"]},
+    {"title": "Business Verification", "who": "you", "detail": "Connect the app to a Business. Only an Admin of the Business can complete verification, inside Business Manager.", "claims": ["m13", "m14"]},
+    {"title": "Prepare and submit App Review", "who": "agent", "detail": "Provide a working version of the app and instructions for testing it. Reviewers check you only request necessary permissions. An agent can draft the instructions and explanations, you must make sure reviewers can log in.", "claims": ["m15", "m16", "m17"]},
+    {"title": "Wait, then switch to Live", "who": "wait", "detail": "Each submission counts against your in-progress limit until Meta decides. Switch to Live mode using the toggle in the App Dashboard.", "claims": ["m18", "m19"]}
+  ],
+  "if_blocked": [
+    {"problem": "Reviewers cannot get into your app", "fix": "The entire submission is rejected. Provide test credentials and clear steps before you submit.", "claims": ["m17"]},
+    {"problem": "Cannot add a tester", "fix": "Testers may only be your employees or people you have an agreement with.", "claims": ["m6"]},
+    {"problem": "A user cannot connect", "fix": "They need an Instagram professional account. With Facebook Login, the account must also be linked to a Page they administer.", "claims": ["m20", "m21"]},
+    {"problem": "Submission limit reached", "fix": "Developer accounts get 3 in progress and 15 per rolling 30 days. Wait for a decision before resubmitting.", "claims": ["m22"]}
+  ],
+  "nuances": [
+    {"text": "Test data created in Development mode, such as test posts, can only be seen by people with a role on the app.", "claims": ["m23"]},
+    {"text": "Instagram Login cannot access ads or tagging.", "claims": ["m24"]},
+    {"text": "The short-lived token lasts one hour and the long-lived token 60 days.", "claims": ["m12"]}
+  ],
+  "claims": [
+    {"id": "m1", "text": "Advanced Access needs both App Review and Business Verification.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "This access level requires App Review and Business Verification."},
+    {"id": "m2", "text": "Standard Access is enough for your own professional accounts.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "Standard Access is all your app needs."},
+    {"id": "m3", "text": "App Review is not required if only role users use the app.", "tag": "docs", "src": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review", "quote": "If your app will only be used by app users who have a role on the app itself, App Review is not required."},
+    {"id": "m4", "text": "New apps start in Development mode.", "tag": "docs", "src": "https://developers.facebook.com/documentation/development/build-and-test/app-modes", "quote": "All newly created apps start out in Development mode"},
+    {"id": "m5", "text": "Testers can grant any permission during development.", "tag": "docs", "src": "https://developers.facebook.com/docs/development/build-and-test/app-roles", "quote": "Testers can grant the app any permission while it is in development"},
+    {"id": "m6", "text": "Testers must be employees or people you have an agreement with.", "tag": "docs", "src": "https://developers.facebook.com/docs/development/build-and-test/app-roles", "quote": "You may only add a person as a Tester to your app if they are your employee or you have an agreement"},
+    {"id": "m7", "text": "Apps not linked to a Business can have up to 50 testers.", "tag": "docs", "src": "https://developers.facebook.com/docs/development/build-and-test/app-roles", "quote": "Most apps, not linked, can have up to 50 testers."},
+    {"id": "m8", "text": "Instagram Login does not need a linked Facebook Page.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login", "quote": "This API setup does not require a Facebook Page to be linked to the Instagram professional account."},
+    {"id": "m9", "text": "Facebook Login serves accounts linked to a Facebook Page.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "Facebook Login serves app users whose Instagram professional account is linked to a Facebook Page."},
+    {"id": "m10", "text": "The unified login option is recommended for new integrations.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "is recommended for new integrations"},
+    {"id": "m11", "text": "The authorization code is valid for one hour.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "This code is valid for one hour."},
+    {"id": "m12", "text": "Long-lived tokens last 60 days and can be refreshed before expiry.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "This access token is valid for 60 days and can be refreshed before they expire."},
+    {"id": "m13", "text": "Advanced Access apps must be connected to a verified Business.", "tag": "docs", "src": "https://developers.facebook.com/docs/development/release/business-verification", "quote": "must be connected to a Business that has completed Business Verification"},
+    {"id": "m14", "text": "Only a Business Admin can complete verification.", "tag": "docs", "src": "https://developers.facebook.com/docs/development/release/business-verification", "quote": "only someone with an Admin role in the Business will be able to complete the verification process"},
+    {"id": "m15", "text": "App verification needs a version of the app and test instructions.", "tag": "docs", "src": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/content", "quote": "will require you to provide a version of your app and instructions to test your app"},
+    {"id": "m16", "text": "Reviewers check you only request necessary permissions.", "tag": "docs", "src": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/content", "quote": "reviewers will check that you have only requested permissions and features that are necessary for the app"},
+    {"id": "m17", "text": "If reviewers cannot test the app, the whole submission is rejected.", "tag": "docs", "src": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review", "quote": "If we are unable to access your app to test it, your entire submission will be rejected."},
+    {"id": "m18", "text": "A submission counts against your in-progress limit until Meta decides.", "tag": "docs", "src": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review", "quote": "A submission counts toward your in-progress limit from the time you submit it until Meta issues a decision."},
+    {"id": "m19", "text": "You switch modes with a toggle in the App Dashboard.", "tag": "docs", "src": "https://developers.facebook.com/documentation/development/build-and-test/app-modes", "quote": "use the app mode toggle in the App Dashboard toolbar"},
+    {"id": "m20", "text": "App users need an Instagram professional account.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "An Instagram professional account can represent a business or creator."},
+    {"id": "m21", "text": "With Facebook Login the user must also administer the linked Page.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/overview", "quote": "your app user must also be able to perform admin-equivalent tasks on the linked Facebook Page"},
+    {"id": "m22", "text": "Submission limits apply per developer account and per business portfolio.", "tag": "docs", "src": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review", "quote": "Submissions in any rolling 30-day period | 15 | 30"},
+    {"id": "m23", "text": "Test data created in Development mode can only be seen by role users.", "tag": "docs", "src": "https://developers.facebook.com/documentation/development/build-and-test/app-modes", "quote": "Any data generated while an app is in Development mode, such as test posts, can only be seen by role users."},
+    {"id": "m24", "text": "Instagram Login cannot access ads or tagging.", "tag": "docs", "src": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login", "quote": "This API setup cannot access ads or tagging."}
+  ],
+  "unknown": [
+    "How long App Review or Business Verification takes: not stated on any page we read.",
+    "The list of documents Business Verification requires: it is on a Business Manager Help Center page we did not read.",
+    "Which exact Instagram permissions need Advanced Access: not mapped on the pages we read.",
+    "Whether a screen recording is required for review: not stated."
+  ]
+}
